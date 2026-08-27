@@ -30,6 +30,7 @@ from typing import List, Optional, Dict
 from dotenv import load_dotenv
 import google.generativeai as genai
 from fastapi import FastAPI, UploadFile, File, Form
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -238,6 +239,18 @@ def _guess_mime_type(filename: str, default: str = "audio/mp3") -> str:
 # FastAPI endpoint — matches API_Contracts.md section 2 exactly
 # ---------------------------------------------------------------------------
 app = FastAPI(title="NLP Service — Catalog Text Generator")
+
+# CORS — wide open for hackathon convenience so the App (running on a
+# phone/emulator/different host) can call this service without being
+# blocked by the browser/webview's CORS policy. Tighten this to your
+# actual App origin(s) before any real deployment.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,  # must be False when allow_origins is "*"
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class GenerateCatalogRequest(BaseModel):
