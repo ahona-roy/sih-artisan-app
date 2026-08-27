@@ -18,7 +18,7 @@ import {
    data that is shaped exactly like the contract, so the app is fully
    demoable offline.
    ========================================================================= */
-const API_BASE_URL = "http://localhost:8000"; // <-- change to the real backend URL
+const API_BASE_URL = "https://sih-artisan-app-8kor.onrender.com"; // <-- change to the real backend URL
 
 /* =========================================================================
    DESIGN TOKENS
