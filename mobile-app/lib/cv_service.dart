@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'api_config.dart';
+import 'app_config.dart';
 
 /// Result of POST /api/cv/recognize — API_Contracts.md section 1.
 class CvRecognitionResult {
